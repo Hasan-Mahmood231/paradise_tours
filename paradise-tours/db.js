@@ -25,7 +25,7 @@ const pool = useConnectionString
       port: Number(process.env.DB_PORT || 5432),
       database: process.env.DB_NAME || 'paradise_tours',
       user: process.env.DB_USER || 'postgres',
-      password: process.env.DB_PASSWORD || 'Hass0342',
+      password: process.env.DB_PASSWORD || '',
       ssl: useSsl ? { rejectUnauthorized: false } : false,
     });
 

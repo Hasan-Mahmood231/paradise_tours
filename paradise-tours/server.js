@@ -225,6 +225,12 @@ app.post('/api/inquiries', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Paradise Tours running at http://localhost:${PORT}`);
-});
+// Only start a local port when running outside Vercel (e.g. VS Code)
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Paradise Tours running at http://localhost:${PORT}`);
+  });
+}
+
+// Required by Vercel serverless Express runtime
+module.exports = app;

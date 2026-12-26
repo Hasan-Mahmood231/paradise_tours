@@ -1,0 +1,6 @@
+{
+  "name": "Paradise Tours",
+  "description": "Guided group and private tours across Northern Pakistan — Kalam, Naran, Babusar Top, Shogran, Mushkpuri Top, Nathia Gali, and Ayubia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

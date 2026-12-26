@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-obsidian: #06080c;
+  --bg-surface: #0d1118;
+  --bg-elevated: #121722;
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-hover: rgba(255, 255, 255, 0.24);
+  --text-primary: #f4f6f9;
+  --text-secondary: #a6afbe;
+  --text-muted: #7e889b;
+  --accent-gold: #e5ad24;
+  --accent-pine: #6da343;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   Clean Small Blurry White Background Lines
+   Short, delicate glowing white hairlines floating cleanly
+   over the deep dark canvas without cluttering text.
+   ============================================================ */
+.ambient-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-line {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 30%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(255, 255, 255, 0.34) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(2.2px);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.22);
+  transform-origin: center;
+}
+
+.ambient-line--soft {
+  height: 1px;
+  opacity: 0.55;
+  filter: blur(2.8px);
+}
+
+.ambient-line--accent {
+  height: 2px;
+  opacity: 0.42;
+  filter: blur(3px);
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+/* Sleek dark card surface with clean small white outer shadow */
+.dark-surface {
+  background: linear-gradient(180deg, rgba(16, 20, 29, 0.94) 0%, rgba(10, 13, 19, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.045),
+    0 14px 34px rgba(0, 0, 0, 0.58);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark-surface-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 0 26px rgba(255, 255, 255, 0.095),
+    0 18px 40px rgba(0, 0, 0, 0.65);
+  transform: translateY(-3px);
+}
+
+.soft-white-shadow {
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 0.065),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.btn-primary-light {
+  background: #f4f6f9;
+  color: #080a0f;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.16);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary-light:hover {
+  background: #ffffff;
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-primary-light:active {
+  transform: translateY(0);
+}
+
+.btn-secondary-dark {
+  background: rgba(255, 255, 255, 0.045);
+  color: #f0f3f7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.035);
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary-dark:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+/* True transparent-background logo rendering */
+.brand-logo-blend {
+  display: block;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Crisp, clear modern pricing typography (Plus Jakarta Sans, tabular numbers) */
+.price-display {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.num-clean {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06080c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .dark-surface,
+  .btn-primary-light,
+  .btn-secondary-dark {
+    transition: none;
+  }
+}

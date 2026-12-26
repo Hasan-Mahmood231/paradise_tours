@@ -1,0 +1,119 @@
+/* ==========================================================
+   Paradise Tours — Dark Sleek Theme with Subtle White Shadows
+   and Clean Small Blurry White Background Lines
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-dark: #06080c;
+  --surface: #0e131b;
+  --border-subtle: rgba(255, 255, 255, 0.095);
+  --text-main: #f4f6f9;
+  --text-muted: #9aa4b5;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Clean small blurry white background lines */
+.bg-lines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-line {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 35%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(255, 255, 255, 0.35) 65%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(2.4px);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.22);
+}
+
+.content-layer {
+  position: relative;
+  z-index: 1;
+}
+
+.logo-blend {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+
+.hero-logo {
+  display: inline-block;
+  height: 104px;
+  width: auto;
+}
+
+/* Dark cards with subtle small white shadows */
+.dark-card {
+  background: linear-gradient(180deg, rgba(16, 20, 29, 0.94) 0%, rgba(10, 13, 19, 0.98) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.045), 0 14px 32px rgba(0, 0, 0, 0.55);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dark-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.095), 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.tour-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Clean modern pricing font */
+.price-text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: #f5d376;
+}
+
+.form-control,
+.form-select {
+  background-color: #080b10;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f2f4f7;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #080b10;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.08);
+}
+
+.navbar-dark-custom {
+  background: rgba(6, 8, 12, 0.88);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+}
